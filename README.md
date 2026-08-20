@@ -7,6 +7,7 @@
 
 ## 📑 已收录排泄作品
 1. [胶球候选态的观测推论：基于QCD框架下灵气复苏发生机制的跨学科研究](./papers/qcd_aura_revival/main.md)
+2. [基于黄金比例几何共振的 0.618 光年口径宏观反物质炮弹消灭肿瘤的可行性研究](./papers/golden_cannonball_anti_tumor/main.md)
 
 欢迎Fork，欢迎提交PR排泄你的脑洞论文。
 审稿人（嗅探兽）：仓库维护者。
