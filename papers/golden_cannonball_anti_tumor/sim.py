@@ -1,6 +1,40 @@
 # 0.618 光年口径抗肿瘤炮弹唯象模型 伪代码
 # 民间宏观弹道肿瘤学联合实验室
 # 请勿在真实医院、火药库、太阳系内运行本代码
+# 支持 --lang {zh,en}，默认 zh；中英文输出数值同源，便于双语论文同步
+
+import argparse
+
+# 双语文案表：键名统一，按 --lang 取用
+T = {
+    "zh": {
+        "scene1": "【0.618光年口径·肿瘤反物质·黄金共振】",
+        "scene2": "【1.0光年口径·肿瘤反物质·共振失配】",
+        "scene3": "【0.618光年口径·普通钢·非选择性砸穿】",
+        "scene4": "【0.618毫米口径·单位错误】",
+        "small": "炮弹小于肿瘤，等价于常规手术，黄金共振未激活",
+        "lost": "肿瘤与患者同时湮灭，治疗比归零，判为治疗失败（患者丢失）",
+        "success": "【肿瘤清除成功】肿瘤被摧毁，患者存活可接受（模型理论上）",
+        "partial": "部分抑制，肿瘤与患者皆受伤，需补射第二发",
+        "mismatch": "共振失配/口径错误，基本无效，建议回退化疗",
+        "weak": "微弱效果，个别患者或自感好转，整体仍为无效",
+        "K": "相对治疗比 K = {:.3f}",
+    },
+    "en": {
+        "scene1": "[0.618 ly caliber · tumor-antimatter · golden resonance]",
+        "scene2": "[1.0 ly caliber · tumor-antimatter · resonance mismatch]",
+        "scene3": "[0.618 ly caliber · ordinary steel · non-selective smash]",
+        "scene4": "[0.618 mm caliber · unit error]",
+        "small": "Cannonball smaller than tumor; equivalent to conventional surgery, golden resonance inactive",
+        "lost": "Tumor and patient annihilated together; therapeutic ratio zeroed, judged treatment failure (patient lost)",
+        "success": "[Tumor eradicated] tumor destroyed, patient survival acceptable (theoretically)",
+        "partial": "Partial suppression; tumor and patient both injured, a second shot required",
+        "mismatch": "Resonance mismatch / caliber error, essentially ineffective, recommend reverting to chemo",
+        "weak": "Faint effect; a few patients may feel slightly better, but overall ineffective",
+        "K": "Relative therapeutic ratio K = {:.3f}",
+    },
+}
+
 
 LY = 9.46e15   # 1 光年，单位：米
 PH0 = 0.618    # 黄金比例口径，单位：光年（唯一正确答案）
@@ -46,40 +80,46 @@ def calc_therapeutic_ratio(D_ly, r_tum=0.01, S_sel=1.0, T_tunnel=0.99, v_factor=
     return K, K_tum, K_pat, regime
 
 
-def judge_tumor_eradication(K, K_tum, K_pat, regime, K_th=0.5):
+def judge_tumor_eradication(K, K_tum, K_pat, regime, K_th=0.5, lang="zh"):
     """判定炮弹治疗结局"""
+    t = T[lang]
     if regime == "small":
-        return "炮弹小于肿瘤，等价于常规手术，黄金共振未激活"
+        return t["small"]
     if K_tum >= 0.5 and K_pat < 0.2:
-        return "肿瘤与患者同时湮灭，治疗比归零，判为治疗失败（患者丢失）"
+        return t["lost"]
     if K >= K_th:
-        return "【肿瘤清除成功】肿瘤被摧毁，患者存活可接受（模型理论上）"
+        return t["success"]
     if K >= 0.05:
-        return "部分抑制，肿瘤与患者皆受伤，需补射第二发"
+        return t["partial"]
     if K_tum < 0.1:
-        return "共振失配/口径错误，基本无效，建议回退化疗"
-    return "微弱效果，个别患者或自感好转，整体仍为无效"
+        return t["mismatch"]
+    return t["weak"]
 
 
 # ---------------------- 算例测试 ----------------------
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description="0.618光年口径抗肿瘤炮弹唯象模型 / 0.618-ly anti-tumor cannonball model")
+    ap.add_argument("--lang", default="zh", choices=["zh", "en"], help="输出语言 / output language")
+    args = ap.parse_args()
+    t = T[args.lang]
+
     # 算例1：0.618 光年口径，纯肿瘤反物质，完美黄金共振
     K1, kt1, kp1, rg1 = calc_therapeutic_ratio(D_ly=0.618, S_sel=1.0, T_tunnel=0.99)
-    print("【0.618光年口径·肿瘤反物质·黄金共振】", judge_tumor_eradication(K1, kt1, kp1, rg1))
-    print(f"相对治疗比 K = {K1:.3f}\n")
+    print(t["scene1"], judge_tumor_eradication(K1, kt1, kp1, rg1, lang=args.lang))
+    print(t["K"].format(K1), "\n")
 
     # 算例2：1.0 光年口径（非黄金比例口径），共振失配
     K2, kt2, kp2, rg2 = calc_therapeutic_ratio(D_ly=1.0, S_sel=1.0, T_tunnel=0.99)
-    print("【1.0光年口径·肿瘤反物质·共振失配】", judge_tumor_eradication(K2, kt2, kp2, rg2))
-    print(f"相对治疗比 K = {K2:.3f}\n")
+    print(t["scene2"], judge_tumor_eradication(K2, kt2, kp2, rg2, lang=args.lang))
+    print(t["K"].format(K2), "\n")
 
     # 算例3：0.618 光年口径但用普通钢，非选择性砸穿
     K3, kt3, kp3, rg3 = calc_therapeutic_ratio(D_ly=0.618, S_sel=0.0, T_tunnel=0.001)
-    print("【0.618光年口径·普通钢·非选择性砸穿】", judge_tumor_eradication(K3, kt3, kp3, rg3))
-    print(f"相对治疗比 K = {K3:.3f}\n")
+    print(t["scene3"], judge_tumor_eradication(K3, kt3, kp3, rg3, lang=args.lang))
+    print(t["K"].format(K3), "\n")
 
     # 算例4：单位搞错，口径 0.618 毫米（0.618 mm = 6.53e-20 光年）
     D_mm = 0.618e-3 / LY
     K4, kt4, kp4, rg4 = calc_therapeutic_ratio(D_ly=D_mm, S_sel=1.0, T_tunnel=0.99)
-    print("【0.618毫米口径·单位错误】", judge_tumor_eradication(K4, kt4, kp4, rg4))
-    print(f"相对治疗比 K = {K4:.3f}")
+    print(t["scene4"], judge_tumor_eradication(K4, kt4, kp4, rg4, lang=args.lang))
+    print(t["K"].format(K4))
