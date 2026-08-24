@@ -18,6 +18,8 @@
    · [English](./papers/qcd_aura_revival/main.en.md)
 2. [基于黄金比例几何共振的 0.618 光年口径宏观反物质炮弹消灭肿瘤的可行性研究](./papers/golden_cannonball_anti_tumor/main.zh.md)
    · [English](./papers/golden_cannonball_anti_tumor/main.en.md)
+3. [关于反直觉教育体系的批判：从线性单数纯计算到高维向量与流形几何的人类友好教学范式](./papers/anti_linear_education/main.zh.md)
+   · [English](./papers/anti_linear_education/main.en.md)
 
 欢迎 Fork，欢迎提交 PR 排泄你的脑洞论文。
 审稿人（嗅探兽）：仓库维护者。
@@ -38,6 +40,8 @@ It collects deadpan interdisciplinary brain-hole papers — physics × fantasy, 
    · [中文](./papers/qcd_aura_revival/main.zh.md)
 2. [Feasibility Study on Eradicating Tumors with a 0.618-Light-Year-Caliber Macroscopic Antimatter Cannonball Based on Golden-Ratio Geometric Resonance](./papers/golden_cannonball_anti_tumor/main.en.md)
    · [中文](./papers/golden_cannonball_anti_tumor/main.zh.md)
+3. [A Critique of the Counter-Intuitive Education System: From Linear Single-Number Pure Computation to a Human-Friendly Pedagogy of High-Dimensional Vectors and Manifold Geometry](./papers/anti_linear_education/main.en.md)
+   · [中文](./papers/anti_linear_education/main.zh.md)
 
 Fork welcome; PRs excreting your own brain-holes welcome.
 Reviewers (sniffer-beasts): repository maintainers.
